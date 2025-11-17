@@ -7,6 +7,23 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: '日経225先物オプションシグナル分析ツール',
   description: 'RCI指標を中心としたCALL/PUTシグナルの検出と分析',
+  icons: {
+    icon: '/app-icon.png',
+    shortcut: '/app-icon.png',
+    apple: '/app-icon.png',
+  },
+  openGraph: {
+    title: '日経225先物オプションシグナル分析ツール',
+    description: 'RCI指標を中心としたCALL/PUTシグナルの検出と分析',
+    images: ['/app-icon.png'],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: '日経225先物オプションシグナル分析ツール',
+    description: 'RCI指標を中心としたCALL/PUTシグナルの検出と分析',
+    images: ['/app-icon.png'],
+  },
 }
 
 export default function RootLayout({
