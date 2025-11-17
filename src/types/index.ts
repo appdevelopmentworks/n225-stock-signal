@@ -16,6 +16,10 @@ export interface MarketData {
   close: number[];
   volume: number[];
 
+  // 銘柄情報
+  longName?: string;
+  shortName?: string;
+
   // テクニカル指標
   rci5: number[];
   rci9: number[];
@@ -84,6 +88,15 @@ export interface Settings {
   // PUT閾値
   ma5RatioThreshold: number;
   zThreshold: number;
+
+  // RSI設定
+  rsiPeriod1: number; // 短期RSI期間（デフォルト: 5）
+  rsiPeriod2: number; // 長期RSI期間（デフォルト: 14）
+
+  // MACD設定
+  macdFast: number;   // 短期EMA（デフォルト: 12）
+  macdSlow: number;   // 長期EMA（デフォルト: 26）
+  macdSignal: number; // シグナル線（デフォルト: 9）
 
   // ボリンジャーバンド設定
   bollingerPeriod: number;

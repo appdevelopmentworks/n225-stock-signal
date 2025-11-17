@@ -9,6 +9,8 @@ import SettingsPanel from '@/components/Settings/SettingsPanel';
 // チャートコンポーネントを動的インポート（SSRを無効化）
 const PriceChart = dynamic(() => import('@/components/Chart/PriceChart'), { ssr: false });
 const RCIChart = dynamic(() => import('@/components/Chart/RCIChart'), { ssr: false });
+const RSIChart = dynamic(() => import('@/components/Chart/RSIChart'), { ssr: false });
+const MACDChart = dynamic(() => import('@/components/Chart/MACDChart'), { ssr: false });
 const VolumeChart = dynamic(() => import('@/components/Chart/VolumeChart'), { ssr: false });
 
 export default function Home() {
@@ -207,6 +209,8 @@ export default function Home() {
           />
           <VolumeChart data={marketData} />
           <RCIChart data={marketData} />
+          <RSIChart data={marketData} />
+          <MACDChart data={marketData} />
         </div>
 
         {/* シグナル情報 */}

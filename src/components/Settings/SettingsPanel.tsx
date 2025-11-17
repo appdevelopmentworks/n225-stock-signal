@@ -19,6 +19,11 @@ export default function SettingsPanel() {
     rciExtremeThreshold: settings.rciExtremeThreshold,
     ma5RatioThreshold: settings.ma5RatioThreshold,
     zThreshold: settings.zThreshold,
+    rsiPeriod1: settings.rsiPeriod1,
+    rsiPeriod2: settings.rsiPeriod2,
+    macdFast: settings.macdFast,
+    macdSlow: settings.macdSlow,
+    macdSignal: settings.macdSignal,
   });
 
   // グローバル設定が変更されたらローカル状態も同期
@@ -31,8 +36,13 @@ export default function SettingsPanel() {
       rciExtremeThreshold: settings.rciExtremeThreshold,
       ma5RatioThreshold: settings.ma5RatioThreshold,
       zThreshold: settings.zThreshold,
+      rsiPeriod1: settings.rsiPeriod1,
+      rsiPeriod2: settings.rsiPeriod2,
+      macdFast: settings.macdFast,
+      macdSlow: settings.macdSlow,
+      macdSignal: settings.macdSignal,
     });
-  }, [settings.preset, settings.displayDays, settings.rciThreshold, settings.rciStrongThreshold, settings.rciExtremeThreshold, settings.ma5RatioThreshold, settings.zThreshold]);
+  }, [settings.preset, settings.displayDays, settings.rciThreshold, settings.rciStrongThreshold, settings.rciExtremeThreshold, settings.ma5RatioThreshold, settings.zThreshold, settings.rsiPeriod1, settings.rsiPeriod2, settings.macdFast, settings.macdSlow, settings.macdSignal]);
 
   const handlePresetChange = (presetName: string) => {
     settings.loadPreset(presetName);
@@ -50,6 +60,11 @@ export default function SettingsPanel() {
       rciExtremeThreshold: localSettings.rciExtremeThreshold,
       ma5RatioThreshold: localSettings.ma5RatioThreshold,
       zThreshold: localSettings.zThreshold,
+      rsiPeriod1: localSettings.rsiPeriod1,
+      rsiPeriod2: localSettings.rsiPeriod2,
+      macdFast: localSettings.macdFast,
+      macdSlow: localSettings.macdSlow,
+      macdSignal: localSettings.macdSignal,
     });
   };
 
@@ -226,6 +241,116 @@ export default function SettingsPanel() {
                 />
                 <span className="text-sm font-medium text-gray-900 w-16 text-right">
                   {localSettings.zThreshold.toFixed(1)}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* RSI設定 */}
+          <div className="space-y-3">
+            <h4 className="font-medium text-gray-900">RSI設定</h4>
+
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">
+                短期RSI期間
+              </label>
+              <div className="flex items-center gap-4">
+                <input
+                  type="range"
+                  min="3"
+                  max="14"
+                  step="1"
+                  value={localSettings.rsiPeriod1}
+                  onChange={(e) => handleLocalChange('rsiPeriod1', parseInt(e.target.value))}
+                  className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                />
+                <span className="text-sm font-medium text-gray-900 w-16 text-right">
+                  {localSettings.rsiPeriod1}期間
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">
+                長期RSI期間
+              </label>
+              <div className="flex items-center gap-4">
+                <input
+                  type="range"
+                  min="9"
+                  max="30"
+                  step="1"
+                  value={localSettings.rsiPeriod2}
+                  onChange={(e) => handleLocalChange('rsiPeriod2', parseInt(e.target.value))}
+                  className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                />
+                <span className="text-sm font-medium text-gray-900 w-16 text-right">
+                  {localSettings.rsiPeriod2}期間
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* MACD設定 */}
+          <div className="space-y-3">
+            <h4 className="font-medium text-gray-900">MACD設定</h4>
+
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">
+                短期EMA期間
+              </label>
+              <div className="flex items-center gap-4">
+                <input
+                  type="range"
+                  min="5"
+                  max="20"
+                  step="1"
+                  value={localSettings.macdFast}
+                  onChange={(e) => handleLocalChange('macdFast', parseInt(e.target.value))}
+                  className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                />
+                <span className="text-sm font-medium text-gray-900 w-16 text-right">
+                  {localSettings.macdFast}期間
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">
+                長期EMA期間
+              </label>
+              <div className="flex items-center gap-4">
+                <input
+                  type="range"
+                  min="20"
+                  max="40"
+                  step="1"
+                  value={localSettings.macdSlow}
+                  onChange={(e) => handleLocalChange('macdSlow', parseInt(e.target.value))}
+                  className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                />
+                <span className="text-sm font-medium text-gray-900 w-16 text-right">
+                  {localSettings.macdSlow}期間
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm text-gray-700 mb-1">
+                シグナル線期間
+              </label>
+              <div className="flex items-center gap-4">
+                <input
+                  type="range"
+                  min="5"
+                  max="15"
+                  step="1"
+                  value={localSettings.macdSignal}
+                  onChange={(e) => handleLocalChange('macdSignal', parseInt(e.target.value))}
+                  className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                />
+                <span className="text-sm font-medium text-gray-900 w-16 text-right">
+                  {localSettings.macdSignal}期間
                 </span>
               </div>
             </div>
