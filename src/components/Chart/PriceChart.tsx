@@ -22,6 +22,7 @@ interface PriceChartProps {
   putSignals?: PUTSignal[];
   showMA?: boolean;
   showBollingerBands?: boolean;
+  stockName?: string;
 }
 
 export default function PriceChart({
@@ -30,6 +31,7 @@ export default function PriceChart({
   putSignals = [],
   showMA = true,
   showBollingerBands = true,
+  stockName,
 }: PriceChartProps) {
   // データを Recharts 用に変換
   const chartData = data.dates.map((date, index) => {
@@ -109,7 +111,7 @@ export default function PriceChart({
 
   return (
     <div className="w-full h-64 sm:h-80 md:h-96 bg-white p-3 sm:p-4 rounded-lg shadow">
-      <h3 className="text-base sm:text-lg font-bold mb-2 sm:mb-4">価格チャート</h3>
+      <h3 className="text-lg font-semibold text-gray-800 mb-4">価格チャート</h3>
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />

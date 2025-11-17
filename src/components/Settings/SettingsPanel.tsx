@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSettingsStore } from '@/store/settingsStore';
 import { getPresetList } from '@/lib/presets';
 import { Settings } from 'lucide-react';
@@ -10,12 +10,47 @@ export default function SettingsPanel() {
   const presets = getPresetList();
   const [isOpen, setIsOpen] = useState(false);
 
+  // ローカル状態で設定値を管理
+  const [localSettings, setLocalSettings] = useState({
+    preset: settings.preset,
+    displayDays: settings.displayDays,
+    rciThreshold: settings.rciThreshold,
+    rciStrongThreshold: settings.rciStrongThreshold,
+    rciExtremeThreshold: settings.rciExtremeThreshold,
+    ma5RatioThreshold: settings.ma5RatioThreshold,
+    zThreshold: settings.zThreshold,
+  });
+
+  // グローバル設定が変更されたらローカル状態も同期
+  useEffect(() => {
+    setLocalSettings({
+      preset: settings.preset,
+      displayDays: settings.displayDays,
+      rciThreshold: settings.rciThreshold,
+      rciStrongThreshold: settings.rciStrongThreshold,
+      rciExtremeThreshold: settings.rciExtremeThreshold,
+      ma5RatioThreshold: settings.ma5RatioThreshold,
+      zThreshold: settings.zThreshold,
+    });
+  }, [settings.preset, settings.displayDays, settings.rciThreshold, settings.rciStrongThreshold, settings.rciExtremeThreshold, settings.ma5RatioThreshold, settings.zThreshold]);
+
   const handlePresetChange = (presetName: string) => {
     settings.loadPreset(presetName);
   };
 
-  const handleCustomChange = (key: string, value: number) => {
-    settings.updateSettings({ [key]: value });
+  const handleLocalChange = (key: string, value: number) => {
+    setLocalSettings((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleApply = () => {
+    settings.updateSettings({
+      displayDays: localSettings.displayDays,
+      rciThreshold: localSettings.rciThreshold,
+      rciStrongThreshold: localSettings.rciStrongThreshold,
+      rciExtremeThreshold: localSettings.rciExtremeThreshold,
+      ma5RatioThreshold: localSettings.ma5RatioThreshold,
+      zThreshold: localSettings.zThreshold,
+    });
   };
 
   return (
@@ -69,15 +104,15 @@ export default function SettingsPanel() {
                 min="30"
                 max="365"
                 step="1"
-                value={settings.displayDays}
-                onChange={(e) => handleCustomChange('displayDays', parseInt(e.target.value))}
+                value={localSettings.displayDays}
+                onChange={(e) => handleLocalChange('displayDays', parseInt(e.target.value))}
                 className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                 style={{
                   WebkitAppearance: 'none',
                 }}
               />
               <span className="text-sm font-medium text-gray-900 w-16 text-right">
-                {settings.displayDays}日
+                {localSettings.displayDays}日
               </span>
             </div>
             <div className="flex justify-between text-xs text-gray-500 mt-1">
@@ -100,12 +135,12 @@ export default function SettingsPanel() {
                   min="-100"
                   max="-70"
                   step="1"
-                  value={settings.rciThreshold}
-                  onChange={(e) => handleCustomChange('rciThreshold', parseInt(e.target.value))}
+                  value={localSettings.rciThreshold}
+                  onChange={(e) => handleLocalChange('rciThreshold', parseInt(e.target.value))}
                   className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                 />
                 <span className="text-sm font-medium text-gray-900 w-16 text-right">
-                  {settings.rciThreshold}
+                  {localSettings.rciThreshold}
                 </span>
               </div>
             </div>
@@ -120,12 +155,12 @@ export default function SettingsPanel() {
                   min="-100"
                   max="-85"
                   step="1"
-                  value={settings.rciStrongThreshold}
-                  onChange={(e) => handleCustomChange('rciStrongThreshold', parseInt(e.target.value))}
+                  value={localSettings.rciStrongThreshold}
+                  onChange={(e) => handleLocalChange('rciStrongThreshold', parseInt(e.target.value))}
                   className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                 />
                 <span className="text-sm font-medium text-gray-900 w-16 text-right">
-                  {settings.rciStrongThreshold}
+                  {localSettings.rciStrongThreshold}
                 </span>
               </div>
             </div>
@@ -140,12 +175,12 @@ export default function SettingsPanel() {
                   min="-100"
                   max="-95"
                   step="1"
-                  value={settings.rciExtremeThreshold}
-                  onChange={(e) => handleCustomChange('rciExtremeThreshold', parseInt(e.target.value))}
+                  value={localSettings.rciExtremeThreshold}
+                  onChange={(e) => handleLocalChange('rciExtremeThreshold', parseInt(e.target.value))}
                   className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                 />
                 <span className="text-sm font-medium text-gray-900 w-16 text-right">
-                  {settings.rciExtremeThreshold}
+                  {localSettings.rciExtremeThreshold}
                 </span>
               </div>
             </div>
@@ -165,12 +200,12 @@ export default function SettingsPanel() {
                   min="0.05"
                   max="0.5"
                   step="0.05"
-                  value={settings.ma5RatioThreshold}
-                  onChange={(e) => handleCustomChange('ma5RatioThreshold', parseFloat(e.target.value))}
+                  value={localSettings.ma5RatioThreshold}
+                  onChange={(e) => handleLocalChange('ma5RatioThreshold', parseFloat(e.target.value))}
                   className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                 />
                 <span className="text-sm font-medium text-gray-900 w-16 text-right">
-                  {settings.ma5RatioThreshold.toFixed(2)}%
+                  {localSettings.ma5RatioThreshold.toFixed(2)}%
                 </span>
               </div>
             </div>
@@ -185,19 +220,25 @@ export default function SettingsPanel() {
                   min="2"
                   max="5"
                   step="0.5"
-                  value={settings.zThreshold}
-                  onChange={(e) => handleCustomChange('zThreshold', parseFloat(e.target.value))}
+                  value={localSettings.zThreshold}
+                  onChange={(e) => handleLocalChange('zThreshold', parseFloat(e.target.value))}
                   className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
                 />
                 <span className="text-sm font-medium text-gray-900 w-16 text-right">
-                  {settings.zThreshold.toFixed(1)}
+                  {localSettings.zThreshold.toFixed(1)}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* リセットボタン */}
+          {/* 適用ボタン */}
           <div className="pt-4 border-t">
+            <button
+              onClick={handleApply}
+              className="w-full px-4 py-3 text-base font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors mb-3"
+            >
+              設定を適用
+            </button>
             <button
               onClick={() => settings.reset()}
               className="w-full px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors"

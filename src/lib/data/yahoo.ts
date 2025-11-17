@@ -9,6 +9,9 @@ export interface OHLCVData {
   low: number[];
   close: number[];
   volume: number[];
+  symbol?: string;
+  longName?: string;
+  shortName?: string;
 }
 
 /**
@@ -76,6 +79,13 @@ export async function fetchYahooFinanceData(
       throw new Error(`No data returned for ticker ${normalizedTicker}`);
     }
 
+    // 銘柄情報を取得
+    const symbol = meta?.symbol || normalizedTicker;
+    const longName = meta?.longName || meta?.shortName || symbol;
+    const shortName = meta?.shortName || symbol;
+
+    console.log(`Stock info: ${symbol} - ${longName}`);
+
     // データを配列形式に変換
     const dates: Date[] = [];
     const open: number[] = [];
@@ -120,6 +130,9 @@ export async function fetchYahooFinanceData(
       low: finalLow,
       close: finalClose,
       volume: finalVolume,
+      symbol,
+      longName,
+      shortName,
     };
   } catch (error) {
     console.error('Error fetching Yahoo Finance data:', error);

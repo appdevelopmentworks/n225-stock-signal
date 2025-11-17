@@ -203,6 +203,7 @@ export default function Home() {
             putSignals={signals.put}
             showMA={true}
             showBollingerBands={true}
+            stockName={marketData.longName || marketData.shortName}
           />
           <VolumeChart data={marketData} />
           <RCIChart data={marketData} />
