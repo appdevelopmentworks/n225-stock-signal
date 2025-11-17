@@ -118,10 +118,10 @@ export default function Home() {
         {/* ヘッダー */}
         <header className="mb-6 md:mb-8">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">
-            日経225先物オプションシグナル分析ツール
+            日経銘柄シグナル分析ツール
           </h1>
           <p className="text-sm sm:text-base text-gray-600">
-            RCI指標を中心としたテクニカル分析
+            日経銘柄にフィットしたテクニカル分析
           </p>
 
           {/* 銘柄入力 */}

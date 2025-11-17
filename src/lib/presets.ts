@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS: Omit<Settings, 'preset'> = {
   zThreshold: 3.0,
   bollingerPeriod: 20,
   bollingerStdDev: 2,
-  displayDays: 180,
+  displayDays: 60,
   theme: 'light',
 };
 
@@ -35,7 +35,7 @@ export const PRESETS: Record<string, Preset> = {
       zThreshold: 3.0,
       bollingerPeriod: 20,
       bollingerStdDev: 2,
-      displayDays: 180,
+      displayDays: 60,
       theme: 'light',
     },
   },
