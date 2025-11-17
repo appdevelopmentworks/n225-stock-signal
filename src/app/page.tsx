@@ -204,8 +204,8 @@ export default function Home() {
             showMA={true}
             showBollingerBands={true}
           />
-          <RCIChart data={marketData} />
           <VolumeChart data={marketData} />
+          <RCIChart data={marketData} />
         </div>
 
         {/* シグナル情報 */}
