@@ -30,10 +30,17 @@ export default function Home() {
         setIsLoading(true);
         setError(null);
 
-        // 市場データの取得
-        const dataResponse = await fetch(
-          `/api/data?ticker=${ticker}&period=${settings.displayDays}`
-        );
+        // 市場データの取得（設定パラメータを含む）
+        const params = new URLSearchParams({
+          ticker,
+          period: settings.displayDays.toString(),
+          rsiPeriod1: settings.rsiPeriod1.toString(),
+          rsiPeriod2: settings.rsiPeriod2.toString(),
+          macdFast: settings.macdFast.toString(),
+          macdSlow: settings.macdSlow.toString(),
+          macdSignal: settings.macdSignal.toString(),
+        });
+        const dataResponse = await fetch(`/api/data?${params.toString()}`);
         const dataResult = await dataResponse.json();
 
         if (!dataResult.success) {

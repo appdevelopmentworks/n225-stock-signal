@@ -41,5 +41,15 @@ export function generateMockOHLCV(days: number = 180, basePrice: number = 38000)
     currentPrice = closePrice;
   }
 
-  return { dates, open, high, low, close, volume };
+  return {
+    dates,
+    open,
+    high,
+    low,
+    close,
+    volume,
+    symbol: '^N225',
+    longName: 'Nikkei 225',
+    shortName: 'N225',
+  };
 }
