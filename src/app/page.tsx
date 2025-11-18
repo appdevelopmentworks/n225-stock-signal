@@ -206,6 +206,28 @@ export default function Home() {
 
         {/* チャート表示 */}
         <div className="space-y-4 md:space-y-6 mb-6 md:mb-8">
+          {/* 銘柄名カード */}
+          <div className="bg-white rounded-lg shadow p-3 sm:p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold text-gray-900">
+                  {marketData.longName || marketData.shortName || ticker}
+                </h2>
+                {marketData.longName && marketData.shortName && marketData.longName !== marketData.shortName && (
+                  <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                    {marketData.shortName}
+                  </p>
+                )}
+              </div>
+              <div className="text-right">
+                <p className="text-xs sm:text-sm text-gray-500">ティッカー</p>
+                <p className="text-sm sm:text-base font-mono font-semibold text-gray-700">
+                  {ticker}
+                </p>
+              </div>
+            </div>
+          </div>
+
           <PriceChart
             data={marketData}
             callSignals={signals.call}
