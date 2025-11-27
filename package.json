@@ -1,5 +1,5 @@
 {
-  "name": "n225-option-signal",
+  "name": "n225-stock-signal",
   "version": "1.0.0",
   "description": "日経銘柄シグナル分析ツール - Next.js 15製のモダンなWebアプリケーション",
   "private": true,

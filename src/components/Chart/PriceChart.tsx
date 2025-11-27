@@ -14,7 +14,8 @@ import {
   ReferenceDot,
 } from 'recharts';
 import type { MarketData, CALLSignal, PUTSignal } from '@/types';
-import { formatDate, formatPrice } from '@/lib/utils';
+import { formatDate, formatPrice, getChartColors } from '@/lib/utils';
+import { useSettingsStore } from '@/store/settingsStore';
 
 interface PriceChartProps {
   data: MarketData;
@@ -33,6 +34,7 @@ export default function PriceChart({
   showBollingerBands = true,
   stockName,
 }: PriceChartProps) {
+  const isDarkMode = useSettingsStore((state) => state.isDarkMode);
   // データを Recharts 用に変換
   const chartData = data.dates.map((date, index) => {
     const dateObj = typeof date === 'string' ? new Date(date) : date;
@@ -78,7 +80,7 @@ export default function PriceChart({
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-white p-4 border rounded shadow-lg">
+        <div className={`p-4 border rounded shadow-lg ${isDarkMode ? 'bg-gray-800 border-gray-700 text-gray-100' : 'bg-white border-gray-200 text-gray-900'}`}>
           <p className="font-medium">{payload[0].payload.date}</p>
           <p className="text-sm">
             終値: <span className="font-medium">{formatPrice(payload[0].payload.close)}</span>
@@ -92,12 +94,12 @@ export default function PriceChart({
           {showMA && (
             <>
               {!isNaN(payload[0].payload.ma5) && (
-                <p className="text-sm text-blue-600">
+                <p className={`text-sm ${isDarkMode ? 'text-blue-400' : 'text-blue-600'}`}>
                   MA5: {formatPrice(payload[0].payload.ma5)}
                 </p>
               )}
               {!isNaN(payload[0].payload.ma20) && (
-                <p className="text-sm text-green-600">
+                <p className={`text-sm ${isDarkMode ? 'text-green-400' : 'text-green-600'}`}>
                   MA20: {formatPrice(payload[0].payload.ma20)}
                 </p>
               )}
@@ -109,20 +111,22 @@ export default function PriceChart({
     return null;
   };
 
+  const colors = getChartColors(isDarkMode);
+
   return (
-    <div className="w-full h-64 sm:h-80 md:h-96 bg-white p-3 sm:p-4 rounded-lg shadow">
-      <h3 className="text-lg font-semibold text-gray-800 mb-4">価格チャート</h3>
+    <div className="w-full h-64 sm:h-80 md:h-96 bg-white dark:bg-gray-800 p-3 sm:p-4 rounded-lg shadow">
+      <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">価格チャート</h3>
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
+          <CartesianGrid strokeDasharray="3 3" stroke={colors.grid} />
           <XAxis
             dataKey="date"
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: 12, fill: colors.axis }}
             interval="preserveStartEnd"
           />
           <YAxis
             domain={['auto', 'auto']}
-            tick={{ fontSize: 12 }}
+            tick={{ fontSize: 12, fill: colors.axis }}
             tickFormatter={(value) => formatPrice(value)}
           />
           <Tooltip content={<CustomTooltip />} />

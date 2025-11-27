@@ -8,9 +8,12 @@ import type { Settings } from '@/types';
 import { DEFAULT_SETTINGS, PRESETS } from '@/lib/presets';
 
 interface SettingsState extends Settings {
+  // ダークモード状態
+  isDarkMode: boolean;
   // アクション
   updateSettings: (settings: Partial<Settings>) => void;
   loadPreset: (presetName: string) => void;
+  toggleDarkMode: () => void;
   reset: () => void;
 }
 
@@ -26,6 +29,7 @@ export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
       ...defaultState,
+      isDarkMode: false,
 
       /**
        * 設定を更新
@@ -48,6 +52,13 @@ export const useSettingsStore = create<SettingsState>()(
             preset: presetName,
           });
         }
+      },
+
+      /**
+       * ダークモード切り替え
+       */
+      toggleDarkMode: () => {
+        set((state) => ({ isDarkMode: !state.isDarkMode }));
       },
 
       /**

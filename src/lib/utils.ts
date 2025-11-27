@@ -129,3 +129,16 @@ export function getErrorMessage(error: unknown): string {
   }
   return String(error);
 }
+
+/**
+ * ダークモード用のチャートカラーを取得
+ * @param isDarkMode - ダークモードかどうか
+ * @returns チャートカラー設定
+ */
+export function getChartColors(isDarkMode: boolean) {
+  return {
+    axis: isDarkMode ? '#9ca3af' : '#4b5563',
+    grid: isDarkMode ? '#374151' : '#e5e7eb',
+    text: isDarkMode ? '#d1d5db' : '#1f2937',
+  };
+}
